@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { sections } from '@/data/navigation'
-import { COACHING } from './home-content'
+import type { CoachCard } from './home-content'
 import { mobileHomeQuery, useMobileHomeLayout } from './useMobileHomeLayout'
 import styles from './HomeTrainers.module.css'
 
@@ -15,7 +15,7 @@ const portraitSizes = `${mobileHomeQuery} ${compactPortrait}, (width < 1464px) c
 // The landscape original needs twice the pixel width to cover a 3:4 crop.
 const leadPortraitSizes = `${mobileHomeQuery} calc(2 * ${compactPortrait}), (width < 1464px) calc(2 * ${desktopPortraitWidth} / 3), 892px`
 
-export default function HomeTrainers() {
+export default function HomeTrainers({ coaches }: { coaches: readonly CoachCard[] }) {
   const section = useRef<HTMLElement>(null)
   const mobile = useMobileHomeLayout()
 
@@ -75,7 +75,7 @@ export default function HomeTrainers() {
         </header>
 
         <ul className={styles.portraits} role="list" aria-label="Coaching specialties" tabIndex={mobile ? 0 : undefined}>
-          {COACHING.map((coach, index) => (
+          {coaches.map((coach, index) => (
             <li key={coach.title}>
               <figure className={styles.portrait}>
                 <div className={styles.frame}>

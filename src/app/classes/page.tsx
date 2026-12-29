@@ -7,6 +7,7 @@ import ClassSchedule from '@/components/classes/ClassSchedule'
 import ClassesHero from '@/components/classes/ClassesHero'
 import ClassesMotion from '@/components/classes/ClassesMotion'
 import { FirstClassGuide, GroupExperience } from '@/components/classes/ClassesEditorial'
+import { getHomeContent } from '@/lib/cms'
 import styles from '@/components/classes/Classes.module.css'
 
 export const metadata = marketingMetadata('/classes')
@@ -16,6 +17,7 @@ export default async function ClassesPage({ searchParams }: {
 }) {
   const { loggedIn } = await searchParams
   const keepLoginFlag = (Array.isArray(loggedIn) ? loggedIn[0] : loggedIn) === 'true'
+  const { programs } = await getHomeContent()
 
   return (
     <>
@@ -24,7 +26,7 @@ export default async function ClassesPage({ searchParams }: {
       <Navbar />
       <ClassesMotion>
         <ClassesHero />
-        <ClassSchedule keepLoginFlag={keepLoginFlag} />
+        <ClassSchedule keepLoginFlag={keepLoginFlag} programs={programs} />
         <GroupExperience />
         <FirstClassGuide />
       </ClassesMotion>

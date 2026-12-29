@@ -1,12 +1,25 @@
 import type { NextConfig } from "next";
 
 const mediaCacheControl = 'public, max-age=86400, stale-while-revalidate=86400';
+// CMS uploads (hero clips, program photos, coach photos) are served from Django under /media/.
+const cmsMediaUrl = new URL(process.env.CMS_URL ?? 'http://localhost:8000');
+const cmsIsLocal = ['localhost', '127.0.0.1', '::1', '[::1]'].includes(cmsMediaUrl.hostname);
 
 const nextConfig: NextConfig = {
   images: {
+    // Local dev serves CMS media from localhost; production uses a public origin.
+    dangerouslyAllowLocalIP: cmsIsLocal,
     // Fill the gaps hit by the collage, Arena panels and full-width About image.
     imageSizes: [32, 48, 64, 96, 128, 256, 384, 512],
     deviceSizes: [640, 750, 828, 1080, 1200, 1280, 1536, 1920, 2048, 3840],
+    remotePatterns: [
+      {
+        protocol: cmsMediaUrl.protocol === 'https:' ? 'https' : 'http',
+        hostname: cmsMediaUrl.hostname,
+        port: cmsMediaUrl.port || undefined,
+        pathname: '/media/**',
+      },
+    ],
   },
   async headers() {
     if (process.env.NODE_ENV !== 'production') return [];

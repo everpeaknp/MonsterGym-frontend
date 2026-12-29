@@ -59,7 +59,7 @@ export default function HomeHeroMedia({ media, initial, playing }: {
   return (
     <>
       <picture>
-        <source media={mobileFraming} srcSet={media.mobile.poster} />
+        {media.mobile && <source media={mobileFraming} srcSet={media.mobile.poster} />}
         <img
           ref={image}
           data-home-hero-poster={initial || undefined}

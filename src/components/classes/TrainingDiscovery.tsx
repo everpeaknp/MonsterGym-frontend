@@ -4,11 +4,14 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { sections } from '@/data/navigation'
 import ClassProgramMedia from './ClassProgramMedia'
-import { trainingPrograms } from './classes-content'
+import type { TrainingProgram } from './classes-content'
 import styles from './Classes.module.css'
 
-export default function TrainingDiscovery({ onSelectCategory }: { onSelectCategory: (category: string) => void }) {
-  const [selected, setSelected] = useState(trainingPrograms[0].id)
+export default function TrainingDiscovery({ onSelectCategory, programs }: {
+  onSelectCategory: (category: string) => void
+  programs: readonly TrainingProgram[]
+}) {
+  const [selected, setSelected] = useState(programs[0].id)
   const [hovered, setHovered] = useState<string | null>(null)
   const active = hovered ?? selected
 
@@ -20,7 +23,7 @@ export default function TrainingDiscovery({ onSelectCategory }: { onSelectCatego
           <p>Explore the training you can see on the gym floor, from barbell work to boxing drills.</p>
         </header>
         <ul className={styles.panels} onPointerLeave={() => setHovered(null)}>
-          {trainingPrograms.map(program => (
+          {programs.map(program => (
             <li className={styles.panel} key={program.id} data-active={active === program.id} data-program={program.id}
               onPointerEnter={event => {
                 if (event.pointerType === 'mouse') setHovered(program.id)

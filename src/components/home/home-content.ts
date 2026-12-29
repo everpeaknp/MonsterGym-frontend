@@ -3,12 +3,21 @@ import { routes, sectionLinks } from '@/data/navigation'
 
 export type HomeSlideMedia = {
   desktop: TrainingFilm
-  mobile: TrainingFilm
+  mobile?: TrainingFilm
   position: string
   mobilePosition?: string
 }
 
-export const SLIDES = [
+export type HomeSlide = {
+  media: HomeSlideMedia
+  eyebrow: string
+  headline: string
+  sub: string
+  cta: string
+  href: string
+}
+
+export const SLIDES: HomeSlide[] = [
   {
     media: {
       desktop: qualityTrainingClip('cable-chest-training', [1600, 900]),
@@ -117,7 +126,14 @@ export const FACILITIES = [
   },
 ]
 
-export const COACHING = [
+export type CoachCard = {
+  title: string
+  alt: string
+  image: string
+  position: string
+}
+
+export const COACHING: CoachCard[] = [
   {
     title: 'Strength',
     alt: 'A coach in yellow guides an athlete at a cable station.',
@@ -138,23 +154,34 @@ export const COACHING = [
   },
 ]
 
-export const MEMBERSHIPS = [
+export type MembershipPlan = {
+  title: string
+  price: string
+  period: string
+  features: string[]
+  featured: boolean
+}
+
+export const MEMBERSHIPS: MembershipPlan[] = [
   {
     title: 'Basic',
     price: 'NPR 3,000',
     period: '/ mo',
     features: ['Strength floor', 'Cardio equipment', 'Indoor turf'],
+    featured: false,
   },
   {
     title: 'Pro',
     price: 'NPR 5,000',
     period: '/ mo',
     features: ['Gym floor access', 'Group fitness', 'Personal coaching', 'Mat work'],
+    featured: true,
   },
   {
     title: 'Elite',
     price: 'NPR 8,000',
     period: '/ mo',
     features: ['Gym floor access', 'Group fitness', 'Personal coaching', 'Strength and conditioning', 'Mobility and cooldowns'],
+    featured: false,
   },
 ]

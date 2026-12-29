@@ -1,0 +1,176 @@
+import {
+  COACHING,
+  MEMBERSHIPS,
+  SLIDES,
+  type CoachCard,
+  type HomeSlide,
+  type MembershipPlan,
+} from '@/components/home/home-content'
+import { trainingPrograms, type TrainingProgram } from '@/components/classes/classes-content'
+import type { TrainingFilm } from '@/data/gym-media'
+
+type ApiFilm = { poster: string; video: string }
+
+type ApiSlide = {
+  id: number
+  eyebrow: string
+  headline: string
+  subheadline: string
+  cta_label: string
+  cta_href: string
+  position: string
+  mobile_position: string
+  desktop: ApiFilm
+  mobile: ApiFilm | null
+}
+
+type ApiProgram = {
+  id: string
+  slug: string
+  category: string
+  title: string
+  summary: string
+  description: string
+  timetable_category: string
+  photo: { src: string; alt: string; position: string }
+  film: ApiFilm | null
+}
+
+type ApiCoach = {
+  id: number
+  title: string
+  image: string
+  alt: string
+  position: string
+}
+
+type ApiPlan = {
+  id: number
+  title: string
+  price: string
+  period: string
+  featured: boolean
+  features: string[]
+}
+
+type ApiHomeContent = {
+  hero_slides: ApiSlide[]
+  programs: ApiProgram[]
+  coaches: ApiCoach[]
+  membership_plans: ApiPlan[]
+}
+
+export type HomeCmsContent = {
+  slides: HomeSlide[]
+  programs: readonly TrainingProgram[]
+  coaches: CoachCard[]
+  plans: MembershipPlan[]
+}
+
+const fallback: HomeCmsContent = {
+  slides: SLIDES,
+  programs: trainingPrograms,
+  coaches: COACHING,
+  plans: MEMBERSHIPS,
+}
+
+const CMS_API_URL = (
+  process.env.CMS_API_URL ?? (process.env.NODE_ENV === 'development' ? 'http://localhost:8000' : '')
+).replace(/\/+$/, '')
+
+// Public backend origin used for media URLs (browser + next/image optimizer need to reach it).
+const CMS_MEDIA_ORIGIN = (
+  process.env.CMS_URL ?? (process.env.NODE_ENV === 'development' ? 'http://localhost:8000' : '')
+).replace(/\/+$/, '')
+
+function mediaUrl(path: string) {
+  if (!path || !CMS_MEDIA_ORIGIN || !path.startsWith('/')) return path
+  return `${CMS_MEDIA_ORIGIN}${path}`
+}
+
+function toFilm(film: ApiFilm): TrainingFilm {
+  return { poster: mediaUrl(film.poster), video: mediaUrl(film.video) }
+}
+
+function toSlide(slide: ApiSlide): HomeSlide {
+  return {
+    media: {
+      desktop: toFilm(slide.desktop),
+      mobile: slide.mobile ? toFilm(slide.mobile) : undefined,
+      position: slide.position,
+      mobilePosition: slide.mobile_position || undefined,
+    },
+    eyebrow: slide.eyebrow,
+    headline: slide.headline,
+    sub: slide.subheadline,
+    cta: slide.cta_label,
+    href: slide.cta_href,
+  }
+}
+
+function toProgram(program: ApiProgram): TrainingProgram {
+  return {
+    id: program.slug,
+    category: program.category,
+    title: program.title,
+    summary: program.summary,
+    description: program.description,
+    photo: { ...program.photo, src: mediaUrl(program.photo.src) },
+    film: program.film ? toFilm(program.film) : undefined,
+    timetableCategory: program.timetable_category || undefined,
+  }
+}
+
+function toCoach(coach: ApiCoach): CoachCard {
+  return {
+    title: coach.title,
+    image: mediaUrl(coach.image),
+    alt: coach.alt,
+    position: coach.position,
+  }
+}
+
+function toPlan(plan: ApiPlan): MembershipPlan {
+  return {
+    title: plan.title,
+    price: plan.price,
+    period: plan.period,
+    features: plan.features,
+    featured: plan.featured,
+  }
+}
+
+/**
+ * Loads the CMS-managed home sections on every request so edits made in the
+ * CMS appear on the next page refresh (no rebuild or cache wait).
+ * Falls back to the bundled content whenever the backend is unreachable
+ * or unconfigured.
+ */
+export async function getHomeContent(): Promise<HomeCmsContent> {
+  if (!CMS_API_URL) return fallback
+
+  try {
+    const response = await fetch(`${CMS_API_URL}/api/home/`, {
+      cache: 'no-store',
+    })
+    if (!response.ok) throw new Error(`CMS responded with ${response.status}`)
+
+    const data = (await response.json()) as ApiHomeContent
+    const slides = data.hero_slides.map(toSlide).filter(slide => slide.media.desktop.poster || slide.media.desktop.video)
+    const programs = data.programs
+      .map(toProgram)
+      .filter(program => program.photo.src !== '')
+    const coaches = data.coaches.map(toCoach).filter(coach => coach.image !== '')
+    const plans = data.membership_plans.map(toPlan)
+
+    return {
+      slides: slides.length ? slides : fallback.slides,
+      programs: programs.length ? programs : fallback.programs,
+      coaches: coaches.length ? coaches : fallback.coaches,
+      plans: plans.length ? plans : fallback.plans,
+    }
+  } catch (error) {
+    console.warn('[cms] Using bundled home content:', error instanceof Error ? error.message : error)
+    return fallback
+  }
+}

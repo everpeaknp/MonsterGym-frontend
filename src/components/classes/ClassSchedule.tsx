@@ -6,6 +6,7 @@ import { publicBookingPath, sections } from '@/data/navigation'
 import { CLASSES, PROGRAMS, TRAINERS } from '@/data/mock-data'
 import SignaturePrograms from './SignaturePrograms'
 import TrainingDiscovery from './TrainingDiscovery'
+import type { TrainingProgram } from './classes-content'
 import styles from './Classes.module.css'
 
 const dates = [...new Set(CLASSES.map(session => session.date))]
@@ -13,7 +14,7 @@ const categories = ['All', ...new Set(PROGRAMS.map(program => program.category))
 const categoryByProgram = new Map(PROGRAMS.map(program => [program.id, program.category]))
 const trainerNames = new Map(TRAINERS.map(trainer => [trainer.id, trainer.name]))
 
-export default function ClassSchedule({ keepLoginFlag }: { keepLoginFlag: boolean }) {
+export default function ClassSchedule({ keepLoginFlag, programs }: { keepLoginFlag: boolean; programs: readonly TrainingProgram[] }) {
   const [activeDate, setActiveDate] = useState(dates[0])
   const [activeCategory, setActiveCategory] = useState('All')
 
@@ -31,7 +32,7 @@ export default function ClassSchedule({ keepLoginFlag }: { keepLoginFlag: boolea
 
   return (
     <>
-      <TrainingDiscovery onSelectCategory={discoverCategory} />
+      <TrainingDiscovery onSelectCategory={discoverCategory} programs={programs} />
       <section id={sections.timetable} data-nav-theme="light" className={styles.timetable} aria-labelledby="timetable-heading" tabIndex={-1}>
         <div className={styles.container}>
           <header className={styles.sectionHeading}>
@@ -109,7 +110,7 @@ export default function ClassSchedule({ keepLoginFlag }: { keepLoginFlag: boolea
           </div>
         </div>
       </section>
-      <SignaturePrograms onSelectCategory={discoverCategory} />
+      <SignaturePrograms onSelectCategory={discoverCategory} programs={programs} />
     </>
   )
 }
