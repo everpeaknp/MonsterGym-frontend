@@ -174,3 +174,48 @@ export async function getHomeContent(): Promise<HomeCmsContent> {
     return fallback
   }
 }
+
+
+export type SiteCmsContent = {
+  hours_note: string
+  gallery_seeded: boolean
+  opening_hours: { day: string; is_closed: boolean; opens_at: string | null; closes_at: string | null }[]
+  phones: { label: string; number: string }[]
+  fighting_styles: ApiProgram[]
+  timetable: { id: number; day: string; start_time: string; duration_minutes: number; workout: string; instructor: string; category: string; intensity: string }[]
+  gallery: { id: number; category: string; alt: string; image: string; video: string }[]
+}
+
+const siteFallback: SiteCmsContent = {
+  hours_note: 'Call for other days.',
+  gallery_seeded: false,
+  opening_hours: [{ day: 'Thursday', is_closed: false, opens_at: '05:00', closes_at: '21:00' }],
+  phones: [{ label: 'Phone', number: '+977 976-5652923' }],
+  fighting_styles: [],
+  timetable: [],
+  gallery: [],
+}
+
+export async function getSiteContent(): Promise<SiteCmsContent> {
+  if (!CMS_API_URL) return siteFallback
+  try {
+    const response = await fetch(`${CMS_API_URL}/api/site/`, { cache: 'no-store' })
+    if (!response.ok) throw new Error(`CMS responded with ${response.status}`)
+    const data = (await response.json()) as SiteCmsContent
+    return {
+      ...siteFallback, ...data,
+      opening_hours: data.opening_hours.length ? data.opening_hours : siteFallback.opening_hours,
+      phones: data.phones.length ? data.phones : siteFallback.phones,
+      fighting_styles: data.fighting_styles ?? [],
+      timetable: data.timetable ?? [],
+      gallery: (data.gallery ?? []).map(item => ({ ...item, image: item.image.startsWith('/images/') ? item.image : mediaUrl(item.image), video: mediaUrl(item.video) })),
+    }
+  } catch (error) {
+    console.warn('[cms] Using bundled site details:', error instanceof Error ? error.message : error)
+    return siteFallback
+  }
+}
+
+export function toFightingStyles(site: SiteCmsContent): readonly TrainingProgram[] {
+  return (site.fighting_styles ?? []).map(toProgram).filter(program => Boolean(program.photo.src || program.film?.video))
+}

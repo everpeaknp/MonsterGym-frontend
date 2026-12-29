@@ -4,13 +4,15 @@ import ContactSocials from '@/components/contact/ContactSocials'
 import Footer from '@/components/shared/Footer'
 import Navbar from '@/components/shared/Navbar'
 import VisitSection from '@/components/shared/VisitSection'
+import { getSiteContent } from '@/lib/cms'
 import { routes } from '@/data/navigation'
 import { marketingMetadata } from '@/data/site-metadata'
 import SmoothScrollProvider from '@/providers/SmoothScrollProvider'
 
 export const metadata = marketingMetadata(routes.contact)
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const site = await getSiteContent()
   return (
     <>
       <SmoothScrollProvider />
@@ -20,7 +22,7 @@ export default function ContactPage() {
       <Navbar />
       <main id="contact-main" data-nav-theme="dark" tabIndex={-1}>
         <ContactHero />
-        <VisitSection />
+        <VisitSection site={site} />
         <ContactForm />
         <ContactSocials />
       </main>

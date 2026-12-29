@@ -11,7 +11,7 @@ export default function TrainingDiscovery({ onSelectCategory, programs }: {
   onSelectCategory: (category: string) => void
   programs: readonly TrainingProgram[]
 }) {
-  const [selected, setSelected] = useState(programs[0].id)
+  const [selected, setSelected] = useState(programs[0]?.id ?? '')
   const [hovered, setHovered] = useState<string | null>(null)
   const active = hovered ?? selected
 
