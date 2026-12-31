@@ -1,5 +1,5 @@
 import { gymPhoto, qualityTrainingClip, type TrainingFilm } from '@/data/gym-media'
-import { routes, sectionLinks } from '@/data/navigation'
+import { sectionLinks } from '@/data/navigation'
 
 export type HomeSlideMedia = {
   desktop: TrainingFilm
@@ -13,8 +13,8 @@ export type HomeSlide = {
   eyebrow: string
   headline: string
   sub: string
-  cta: string
-  href: string
+  cta?: string
+  href?: string
 }
 
 export const SLIDES: HomeSlide[] = [
@@ -28,8 +28,6 @@ export const SLIDES: HomeSlide[] = [
     eyebrow: 'Push Your Limits',
     headline: 'TRANSFORM YOUR BODY',
     sub: 'Strength training, conditioning and group workouts in Pokhara',
-    cta: 'JOIN NOW',
-    href: routes.register,
   },
   {
     media: {
@@ -128,6 +126,8 @@ export const FACILITIES = [
 
 export type CoachCard = {
   title: string
+  role?: string
+  description?: string
   alt: string
   image: string
   position: string
@@ -136,18 +136,24 @@ export type CoachCard = {
 export const COACHING: CoachCard[] = [
   {
     title: 'Strength',
+    role: 'Strength Coach',
+    description: 'Build strength through controlled, consistent training.',
     alt: 'A coach in yellow guides an athlete at a cable station.',
     image: gymPhoto('personal-training-cable-coaching-landscape-01'),
     position: '49% center',
   },
   {
     title: 'Mobility',
+    role: 'Mobility Coach',
+    description: 'Move well with practical mobility and recovery work.',
     alt: 'A trainer demonstrates a standing overhead stretch.',
     image: gymPhoto('trainer-stretching-portrait-01'),
     position: 'center 34%',
   },
   {
     title: 'Group Fitness',
+    role: 'Group Fitness Coach',
+    description: 'Make every group session focused, welcoming and challenging.',
     alt: 'A trainer in blue leads participants through a high-knee exercise.',
     image: gymPhoto('trainer-leading-cardio-class-portrait-01'),
     position: 'center 42%',

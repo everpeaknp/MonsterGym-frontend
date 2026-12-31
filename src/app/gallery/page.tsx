@@ -18,7 +18,7 @@ export default async function GalleryPage() {
       <div className={styles.navbarBackdrop} data-nav-theme="dark" data-nav-theme-mobile="light"><Navbar lightAtTop /></div>
       <main id="gallery-main" data-nav-theme="light" className={styles.gallery} tabIndex={-1}>
         {!site.gallery_seeded && <GalleryCollection />}
-        {site.gallery_seeded && <ManagedGallery items={site.gallery} />}
+        {site.gallery_seeded && <ManagedGallery items={site.gallery} categories={site.gallery_categories} />}
       </main>
       <Footer />
     </>

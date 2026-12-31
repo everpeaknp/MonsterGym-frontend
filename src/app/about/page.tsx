@@ -5,10 +5,12 @@ import Navbar from '@/components/shared/Navbar'
 import { routes } from '@/data/navigation'
 import { marketingMetadata } from '@/data/site-metadata'
 import SmoothScrollProvider from '@/providers/SmoothScrollProvider'
+import { getHomeContent } from '@/lib/cms'
 
 export const metadata = marketingMetadata(routes.about, aboutHeroPhoto)
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { coaches } = await getHomeContent()
   return (
     <>
       <SmoothScrollProvider />
@@ -16,7 +18,7 @@ export default function AboutPage() {
         Skip to content
       </a>
       <Navbar />
-      <AboutSections />
+      <AboutSections coaches={coaches} />
       <Footer showClosing={false} />
     </>
   )

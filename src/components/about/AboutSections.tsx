@@ -4,8 +4,8 @@ import { gymPhoto } from '@/data/gym-media'
 import { sectionLinks } from '@/data/navigation'
 import AboutHero from './AboutHero'
 import AboutMotion from './AboutMotion'
-import { aboutTeamProfiles } from './about-content'
 import styles from './About.module.css'
+import type { CoachCard } from '@/components/home/home-content'
 
 function EditorialPhoto({ src, alt, sizes, className, position, parallax }: {
   src: string
@@ -24,7 +24,15 @@ function EditorialPhoto({ src, alt, sizes, className, position, parallax }: {
   )
 }
 
-export default function AboutSections() {
+export default function AboutSections({ coaches }: { coaches: readonly CoachCard[] }) {
+  const profiles = coaches.map(coach => ({
+    id: coach.title,
+    name: coach.title,
+    role: coach.role || 'Monster Gym Team',
+    bio: coach.description || coach.alt,
+    image: coach.image || null,
+    position: coach.position,
+  }))
   return (
     <AboutMotion>
       <AboutHero />
@@ -39,7 +47,7 @@ export default function AboutSections() {
             <p className={styles.copy}>Sample profiles for the Monster Gym leadership team.</p>
           </header>
           <ul className={styles.teamProfiles} role="list" data-about-spread>
-            {aboutTeamProfiles.map(profile => (
+            {profiles.map(profile => (
               <li key={profile.id} className={styles.teamProfile}>
                 <div className={`${styles.photo} ${styles.teamPhoto}`} data-about-reveal>
                   {profile.image ? (

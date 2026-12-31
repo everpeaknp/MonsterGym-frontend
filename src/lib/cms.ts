@@ -39,6 +39,8 @@ type ApiProgram = {
 type ApiCoach = {
   id: number
   title: string
+  role: string
+  description: string
   image: string
   alt: string
   position: string
@@ -124,6 +126,8 @@ function toProgram(program: ApiProgram): TrainingProgram {
 function toCoach(coach: ApiCoach): CoachCard {
   return {
     title: coach.title,
+    role: coach.role,
+    description: coach.description,
     image: mediaUrl(coach.image),
     alt: coach.alt,
     position: coach.position,
@@ -184,16 +188,18 @@ export type SiteCmsContent = {
   fighting_styles: ApiProgram[]
   timetable: { id: number; day: string; start_time: string; duration_minutes: number; workout: string; instructor: string; category: string; intensity: string }[]
   gallery: { id: number; category: string; alt: string; image: string; video: string }[]
+  gallery_categories: string[]
 }
 
 const siteFallback: SiteCmsContent = {
-  hours_note: 'Call for other days.',
+  hours_note: '',
   gallery_seeded: false,
   opening_hours: [{ day: 'Thursday', is_closed: false, opens_at: '05:00', closes_at: '21:00' }],
   phones: [{ label: 'Phone', number: '+977 976-5652923' }],
   fighting_styles: [],
   timetable: [],
   gallery: [],
+  gallery_categories: ['Arena', 'Community', 'Training', 'Lifestyle'],
 }
 
 export async function getSiteContent(): Promise<SiteCmsContent> {
@@ -209,6 +215,7 @@ export async function getSiteContent(): Promise<SiteCmsContent> {
       fighting_styles: data.fighting_styles ?? [],
       timetable: data.timetable ?? [],
       gallery: (data.gallery ?? []).map(item => ({ ...item, image: item.image.startsWith('/images/') ? item.image : mediaUrl(item.image), video: mediaUrl(item.video) })),
+      gallery_categories: data.gallery_categories ?? siteFallback.gallery_categories,
     }
   } catch (error) {
     console.warn('[cms] Using bundled site details:', error instanceof Error ? error.message : error)

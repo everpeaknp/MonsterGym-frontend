@@ -97,6 +97,8 @@ export const exhibitionPhotos = mosaicBands.flat()
 
 export const categoryLabels: Record<GalleryCategory, string> = {
   All: 'All',
+  Arena: 'Arena',
+  Community: 'Community',
   Gym: 'Arena',
   People: 'Community',
   Training: 'Training',

@@ -93,7 +93,6 @@ function VisitInformation({ home, site }: { home: boolean; site: SiteCmsContent 
         <div data-visit-detail={home || undefined}>
           <dt>Opening hours</dt>
           {site.opening_hours.map(hour => <dd key={hour.day}>{hour.day}, {hour.is_closed ? 'Rest day' : `${formatTime(hour.opens_at)}–${formatTime(hour.closes_at)}`}</dd>)}
-          {site.hours_note && <dd className={styles.note}>{site.hours_note}</dd>}
         </div>
         <div data-visit-detail={home || undefined}>
           <dt>Phone</dt>
