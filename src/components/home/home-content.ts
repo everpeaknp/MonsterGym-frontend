@@ -1,14 +1,23 @@
 import { gymPhoto, qualityTrainingClip, type TrainingFilm } from '@/data/gym-media'
-import { routes, sectionLinks } from '@/data/navigation'
+import { sectionLinks } from '@/data/navigation'
 
 export type HomeSlideMedia = {
   desktop: TrainingFilm
-  mobile: TrainingFilm
+  mobile?: TrainingFilm
   position: string
   mobilePosition?: string
 }
 
-export const SLIDES = [
+export type HomeSlide = {
+  media: HomeSlideMedia
+  eyebrow: string
+  headline: string
+  sub: string
+  cta?: string
+  href?: string
+}
+
+export const SLIDES: HomeSlide[] = [
   {
     media: {
       desktop: qualityTrainingClip('cable-chest-training', [1600, 900]),
@@ -19,8 +28,6 @@ export const SLIDES = [
     eyebrow: 'Push Your Limits',
     headline: 'TRANSFORM YOUR BODY',
     sub: 'Strength training, conditioning and group workouts in Pokhara',
-    cta: 'JOIN NOW',
-    href: routes.register,
   },
   {
     media: {
@@ -117,44 +124,70 @@ export const FACILITIES = [
   },
 ]
 
-export const COACHING = [
+export type CoachCard = {
+  title: string
+  role?: string
+  description?: string
+  alt: string
+  image: string
+  position: string
+}
+
+export const COACHING: CoachCard[] = [
   {
     title: 'Strength',
+    role: 'Strength Coach',
+    description: 'Build strength through controlled, consistent training.',
     alt: 'A coach in yellow guides an athlete at a cable station.',
     image: gymPhoto('personal-training-cable-coaching-landscape-01'),
     position: '49% center',
   },
   {
     title: 'Mobility',
+    role: 'Mobility Coach',
+    description: 'Move well with practical mobility and recovery work.',
     alt: 'A trainer demonstrates a standing overhead stretch.',
     image: gymPhoto('trainer-stretching-portrait-01'),
     position: 'center 34%',
   },
   {
     title: 'Group Fitness',
+    role: 'Group Fitness Coach',
+    description: 'Make every group session focused, welcoming and challenging.',
     alt: 'A trainer in blue leads participants through a high-knee exercise.',
     image: gymPhoto('trainer-leading-cardio-class-portrait-01'),
     position: 'center 42%',
   },
 ]
 
-export const MEMBERSHIPS = [
+export type MembershipPlan = {
+  title: string
+  price: string
+  period: string
+  features: string[]
+  featured: boolean
+}
+
+export const MEMBERSHIPS: MembershipPlan[] = [
   {
     title: 'Basic',
     price: 'NPR 3,000',
     period: '/ mo',
     features: ['Strength floor', 'Cardio equipment', 'Indoor turf'],
+    featured: false,
   },
   {
     title: 'Pro',
     price: 'NPR 5,000',
     period: '/ mo',
     features: ['Gym floor access', 'Group fitness', 'Personal coaching', 'Mat work'],
+    featured: true,
   },
   {
     title: 'Elite',
     price: 'NPR 8,000',
     period: '/ mo',
     features: ['Gym floor access', 'Group fitness', 'Personal coaching', 'Strength and conditioning', 'Mobility and cooldowns'],
+    featured: false,
   },
 ]

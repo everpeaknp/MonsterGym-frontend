@@ -1,10 +1,13 @@
 import Link from 'next/link'
 import { sections } from '@/data/navigation'
 import ClassProgramMedia from './ClassProgramMedia'
-import { trainingPrograms } from './classes-content'
+import type { TrainingProgram } from './classes-content'
 import styles from './Classes.module.css'
 
-export default function SignaturePrograms({ onSelectCategory }: { onSelectCategory: (category: string) => void }) {
+export default function SignaturePrograms({ onSelectCategory, programs }: {
+  onSelectCategory: (category: string) => void
+  programs: readonly TrainingProgram[]
+}) {
   return (
     <section data-nav-theme="dark" className={styles.programs} aria-labelledby="signature-programs">
       <div className={styles.container}>
@@ -13,7 +16,7 @@ export default function SignaturePrograms({ onSelectCategory }: { onSelectCatego
           <p>Choose a discipline to come back to and build on what you learn each time you train.</p>
         </header>
         <ul className={styles.programGrid}>
-          {trainingPrograms.map(program => (
+          {programs.map(program => (
             <li key={program.id} className={styles.program} data-program={program.id}>
               <div className={styles.programPhoto} data-classes-photo>
                 <div className={styles.photoLayer} data-classes-parallax>

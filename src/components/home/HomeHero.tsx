@@ -5,10 +5,10 @@ import Link from 'next/link'
 import { useMediaVisibility } from '@/components/shared/useMediaVisibility'
 import HomeHeroMedia, { prepareHeroPoster } from './HomeHeroMedia'
 import { HomeIntroPending } from './HomeIntroContext'
-import { SLIDES } from './home-content'
+import type { HomeSlide } from './home-content'
 import styles from './HomeHero.module.css'
 
-export default function HomeHero() {
+export default function HomeHero({ slides }: { slides: HomeSlide[] }) {
   const hero = useRef<HTMLElement>(null)
   const introPending = useContext(HomeIntroPending)
   const { visible, allowMotion } = useMediaVisibility(hero, .1)
@@ -28,7 +28,7 @@ export default function HomeHero() {
     const request = ++selection.current
     if (next === activeSlide.current) return
     try {
-      await prepareHeroPoster(SLIDES[next].media)
+      await prepareHeroPoster(slides[next].media)
     } catch {
       // Leave the current slide visible if the replacement poster cannot load.
       return
@@ -42,22 +42,22 @@ export default function HomeHero() {
     if (focus && document.activeElement?.parentElement?.contains(indicators.current[next])) {
       indicators.current[next]?.focus({ preventScroll: true })
     }
-  }, [])
+  }, [slides])
 
   useEffect(() => () => { selection.current += 1 }, [])
 
   useEffect(() => {
     if (!rotating) return
     let canceled = false
-    const next = (currentSlide + 1) % SLIDES.length
-    const prepare = window.setTimeout(() => { void prepareHeroPoster(SLIDES[next].media).catch(() => {}) }, 3200)
+    const next = (currentSlide + 1) % slides.length
+    const prepare = window.setTimeout(() => { void prepareHeroPoster(slides[next].media).catch(() => {}) }, 3200)
     const advance = window.setTimeout(() => { void goToSlide(next, false, () => canceled) }, 5000)
     return () => {
       window.clearTimeout(prepare)
       window.clearTimeout(advance)
       canceled = true
     }
-  }, [currentSlide, goToSlide, rotating])
+  }, [currentSlide, goToSlide, rotating, slides])
 
   useEffect(() => {
     if (outgoingSlide === -1) return
@@ -83,8 +83,8 @@ export default function HomeHero() {
     setIsGrabbing(false)
     if (dragStartX.current === null || !isDragging.current) { dragStartX.current = null; return }
     const delta = dragStartX.current - clientX
-    if (delta > SWIPE_THRESHOLD) void goToSlide((currentSlide + 1) % SLIDES.length)
-    else if (delta < -SWIPE_THRESHOLD) void goToSlide((currentSlide - 1 + SLIDES.length) % SLIDES.length)
+    if (delta > SWIPE_THRESHOLD) void goToSlide((currentSlide + 1) % slides.length)
+    else if (delta < -SWIPE_THRESHOLD) void goToSlide((currentSlide - 1 + slides.length) % slides.length)
     dragStartX.current = null
     isDragging.current = false
   }
@@ -115,11 +115,11 @@ export default function HomeHero() {
         const distance = touch.clientX - start.x
         if (Math.abs(distance) <= SWIPE_THRESHOLD || Math.abs(distance) <= Math.abs(touch.clientY - start.y) * 1.25) return
         const step = distance < 0 ? 1 : -1
-        void goToSlide((currentSlide + step + SLIDES.length) % SLIDES.length)
+        void goToSlide((currentSlide + step + slides.length) % slides.length)
       }}
     >
       <h1 id="home-title" className="sr-only">Monster Gym in Pokhara | Strength Training and Group Fitness</h1>
-      {SLIDES.map((slide, i) => (
+      {slides.map((slide, i) => (
         <div
           key={i}
           aria-hidden="true"
@@ -141,7 +141,7 @@ export default function HomeHero() {
       ))}
 
       <div data-home-hero-entry className={`${styles.copy} relative z-20 h-full flex flex-col justify-center px-8 md:px-16 max-w-[1400px] mx-auto pt-20 pointer-events-none`}>
-        {SLIDES.map((slide, i) => (
+        {slides.map((slide, i) => (
           <div
             key={i}
             inert={i !== currentSlide}
@@ -158,10 +158,10 @@ export default function HomeHero() {
 
             <div className="flex flex-col sm:flex-row items-start gap-6 pointer-events-auto w-full max-w-[280px] sm:max-w-none">
               <Link
-                href={slide.href}
+                href="/contact"
                 className="w-full sm:w-[280px] py-4 sm:py-5 flex items-center justify-center gap-4 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-[#0f172a] bg-white transition-colors duration-300 hover:bg-[#93c5fd]"
               >
-                {slide.cta} <span className="text-xl leading-none">→</span>
+                Contact the Gym <span className="text-xl leading-none">→</span>
               </Link>
             </div>
           </div>
@@ -175,7 +175,7 @@ export default function HomeHero() {
           style={{ fontFamily: 'var(--font-sans)', fontSize: '0.7rem', letterSpacing: '0.2em', color: '#cbd5e1' }}
         >0{currentSlide + 1}</span>
         <div className={`${styles.indicators} flex gap-2`} role="group" aria-label="Choose a hero slide">
-          {SLIDES.map((slide, i) => (
+          {slides.map((slide, i) => (
             <button
               key={i}
               ref={element => { indicators.current[i] = element }}
@@ -185,7 +185,7 @@ export default function HomeHero() {
                 if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
                 event.preventDefault()
                 const step = event.key === 'ArrowRight' ? 1 : -1
-                void goToSlide((i + step + SLIDES.length) % SLIDES.length, true)
+                void goToSlide((i + step + slides.length) % slides.length, true)
               }}
               tabIndex={i === currentSlide ? 0 : -1}
               aria-current={i === currentSlide ? 'true' : undefined}
@@ -195,7 +195,7 @@ export default function HomeHero() {
             />
           ))}
         </div>
-        <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.7rem', letterSpacing: '0.2em', color: '#64748b' }}>0{SLIDES.length}</span>
+        <span style={{ fontFamily: 'var(--font-sans)', fontSize: '0.7rem', letterSpacing: '0.2em', color: '#64748b' }}>0{slides.length}</span>
       </div>
     </section>
   )

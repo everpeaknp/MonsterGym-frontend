@@ -5,10 +5,6 @@ export const routes = {
   gallery: '/gallery',
   about: '/about',
   contact: '/contact',
-  login: '/login',
-  register: '/register',
-  memberOverview: '/member/dashboard',
-  memberClasses: '/member/classes',
   adminOverview: '/admin/dashboard',
   adminClasses: '/admin/classes',
 } as const
@@ -20,7 +16,6 @@ export const sections = {
   contact: 'contact',
   classDiscovery: 'class-discovery',
   timetable: 'class-timetable',
-  bookings: 'bookings',
 } as const
 
 export const sectionLinks = {
@@ -28,7 +23,6 @@ export const sectionLinks = {
   programs: `${routes.home}#${sections.programs}`,
   memberships: `${routes.home}#${sections.memberships}`,
   timetable: `${routes.classes}#${sections.timetable}`,
-  bookings: `${routes.memberOverview}#${sections.bookings}`,
 } as const
 
 type PagePath = (typeof routes)[keyof typeof routes]
@@ -39,7 +33,7 @@ export type NavigationLink = {
   readonly href: PagePath | SectionPath
 }
 
-const publicLinks = {
+export const publicLinks = {
   home: { name: 'Home', href: routes.home },
   about: { name: 'About', href: routes.about },
   classes: { name: 'Classes', href: routes.classes },
@@ -66,18 +60,6 @@ export const footerShortcuts = [
   publicLinks.contact,
 ] as const satisfies readonly NavigationLink[]
 
-export const accountNavigation = {
-  login: { name: 'Log In', href: routes.login },
-  join: { name: 'Join Now', href: routes.register },
-  member: { name: 'Member Portal', href: routes.memberOverview },
-} as const satisfies Record<string, NavigationLink>
-
-export const memberNavigation = [
-  { name: 'Overview', href: routes.memberOverview },
-  { name: 'Classes', href: routes.memberClasses },
-  { name: 'Bookings', href: sectionLinks.bookings },
-] as const satisfies readonly NavigationLink[]
-
 export const adminNavigation = [
   { name: 'Overview', href: routes.adminOverview },
   { name: 'Classes', href: routes.adminClasses },
@@ -85,12 +67,4 @@ export const adminNavigation = [
 
 export function currentPage(pathname: string, href: NavigationLink['href']) {
   return pathname === href ? 'page' : undefined
-}
-
-export function publicBookingPath(id: string) {
-  return `/book/${encodeURIComponent(id)}`
-}
-
-export function memberBookingPath(id: string) {
-  return `/member/book/${encodeURIComponent(id)}`
 }

@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { business } from '@/data/business'
+import type { SiteCmsContent } from '@/lib/cms'
 import contactStyles from './VisitSection.module.css'
 import homeStyles from './VisitSectionHome.module.css'
 
@@ -73,7 +74,13 @@ function HomeMap() {
   )
 }
 
-function VisitInformation({ home }: { home: boolean }) {
+function formatTime(value: string | null) {
+  if (!value) return ''
+  const [hour, minute] = value.split(':').map(Number)
+  return `${hour % 12 || 12}${minute ? `:${String(minute).padStart(2, '0')}` : ''} ${hour < 12 ? 'AM' : 'PM'}`
+}
+
+function VisitInformation({ home, site }: { home: boolean; site: SiteCmsContent }) {
   const styles = home ? homeStyles : contactStyles
 
   return (
@@ -85,12 +92,11 @@ function VisitInformation({ home }: { home: boolean }) {
       <dl className={styles.details} data-visit-detail={!home || undefined}>
         <div data-visit-detail={home || undefined}>
           <dt>Opening hours</dt>
-          <dd>{business.hours || 'Thursday, 5 AM–9 PM'}</dd>
-          {!business.hours && <dd className={styles.note}>Call for other days.</dd>}
+          {site.opening_hours.map(hour => <dd key={hour.day}>{hour.day}, {hour.is_closed ? 'Rest day' : `${formatTime(hour.opens_at)}–${formatTime(hour.closes_at)}`}</dd>)}
         </div>
         <div data-visit-detail={home || undefined}>
           <dt>Phone</dt>
-          <dd><a href="tel:+9779765652923">+977 976-5652923</a></dd>
+          {site.phones.map(phone => <dd key={phone.number}><a href={`tel:${phone.number.replace(/[^+\d]/g, '')}`}>{phone.number}</a></dd>)}
         </div>
       </dl>
       <div className={styles.actions} data-visit-detail>
@@ -104,7 +110,7 @@ function VisitInformation({ home }: { home: boolean }) {
   )
 }
 
-export default function VisitSection({ layout = 'contact' }: { layout?: 'home' | 'contact' }) {
+export default function VisitSection({ layout = 'contact', site }: { layout?: 'home' | 'contact'; site: SiteCmsContent }) {
   const home = layout === 'home'
   const styles = home ? homeStyles : contactStyles
   const section = useRef<HTMLElement>(null)
@@ -219,7 +225,7 @@ export default function VisitSection({ layout = 'contact' }: { layout?: 'home' |
           </header>
           <div className={styles.layout}>
             <div ref={mapPanel} className={styles.map}><HomeMap /></div>
-            <div ref={contentPanel} className={styles.info}><VisitInformation home /></div>
+            <div ref={contentPanel} className={styles.info}><VisitInformation home site={site} /></div>
           </div>
         </div>
       </section>
@@ -234,7 +240,7 @@ export default function VisitSection({ layout = 'contact' }: { layout?: 'home' |
             <span><span data-visit-line>Find us in</span></span>{' '}
             <span><span data-visit-line>Pokhara</span></span>
           </h2>
-          <VisitInformation home={false} />
+          <VisitInformation home={false} site={site} />
         </div>
       </div>
 

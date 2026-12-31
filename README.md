@@ -38,6 +38,15 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 # monster-gym-frontend
 
+## CMS connection
+
+Home and Classes content (hero slides, programs, coaches, membership plans) is loaded from the Django CMS backend (`../MonsterGym-Backend`). Configure it in `.env.local` (see `.env.example`) and in your hosting provider's environment variables:
+
+- `CMS_API_URL` – backend URL the Next.js server fetches `/api/home/` from (local: `http://localhost:8000`).
+- `CMS_URL` – public backend origin used to build `/media/...` URLs and allow CMS media in `next/image` (local: `http://localhost:8000`).
+
+The fetch is uncached (`cache: 'no-store'`), so edits made in `/cms/` appear on the next page refresh without rebuilding. If the backend is unreachable, the site falls back to the bundled content in `src/components/home/home-content.ts` and `src/components/classes/classes-content.ts`. Production deployments must set both variables and allow `/media/*` from `CMS_URL`; otherwise the bundled fallback is used.
+
 ## Marketing SEO configuration
 
 Set these at build time using the verified production and business details:

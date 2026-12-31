@@ -3,18 +3,18 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
-import { trainingPrograms } from '@/components/classes/classes-content'
+import type { TrainingProgram } from '@/components/classes/classes-content'
 import { routes, sections } from '@/data/navigation'
 import { useHomeRail } from './useHomeRail'
 import styles from './HomePrograms.module.css'
 
-const categories = ['All', ...new Set(trainingPrograms.map(program => program.category))]
 const classesHref = `${routes.classes}#${sections.classDiscovery}`
 
-export default function HomePrograms() {
+export default function HomePrograms({ programs }: { programs: readonly TrainingProgram[] }) {
+  const categories = ['All', ...new Set(programs.map(program => program.category))]
   const [activeFilter, setActiveFilter] = useState('All')
   const { rail, current, syncIndex, goTo, reset } = useHomeRail()
-  const filteredPrograms = trainingPrograms.filter(p => activeFilter === 'All' || p.category === activeFilter)
+  const filteredPrograms = programs.filter(p => activeFilter === 'All' || p.category === activeFilter)
   const activeIndex = Math.min(current, filteredPrograms.length - 1)
 
   return (

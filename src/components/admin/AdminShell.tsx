@@ -35,7 +35,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   function logOut() {
     localStorage.removeItem('isLoggedIn')
     localStorage.removeItem('isAdmin')
-    router.replace(routes.login)
+    router.replace(routes.home)
   }
 
   return (

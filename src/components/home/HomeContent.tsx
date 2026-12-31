@@ -14,26 +14,29 @@ import HomeTrainers from './HomeTrainers'
 import HomeKineticType from './HomeKineticType'
 import HomeMemberships from './HomeMemberships'
 import HomeCampaign from './HomeCampaign'
+import { getHomeContent, getSiteContent } from '@/lib/cms'
 
-export default function HomeContent() {
+export default async function HomeContent() {
+  const [{ slides, programs, coaches, plans }, site] = await Promise.all([getHomeContent(), getSiteContent()])
+
   return (
     <div className="min-h-screen bg-[#0f172a] text-[#f4f5f7] overflow-x-clip">
       <Navbar />
       <main data-nav-theme="dark" tabIndex={-1}>
-        <HomeHero />
+        <HomeHero slides={slides} />
         <HomeMarquee />
         <HomeAbout />
         <HomePhotoCollage />
         <HomeFacilities />
         {/* <HomeTrainIntent /> */}
-        <HomePrograms />
-        <HomeTrainers />
+        <HomePrograms programs={programs} />
+        <HomeTrainers coaches={coaches} />
         {/* <HomeCommunity /> */}
         {/* <HomeSchedule /> */}
         <HomeKineticType />
-        <HomeMemberships />
+        <HomeMemberships plans={plans} />
         <HomeCampaign />
-        <VisitSection layout="home" />
+        <VisitSection layout="home" site={site} />
       </main>
       <Footer compactOnMobile />
     </div>

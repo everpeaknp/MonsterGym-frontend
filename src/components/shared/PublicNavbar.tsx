@@ -133,8 +133,6 @@ export default function PublicNavbar({ cta, lightAtTop = false }: {
   const pathname = usePathname()
   const rootRef = useRef<HTMLDivElement>(null)
   const desktopRef = useRef<HTMLElement>(null)
-  const memberCta = cta.href === routes.memberOverview
-
   useLayoutEffect(() => {
     const root = rootRef.current
     const navbar = desktopRef.current
@@ -170,8 +168,7 @@ export default function PublicNavbar({ cta, lightAtTop = false }: {
           <div className={styles.actions}>
             {renderLinks(navbarNavigation.right)}
             <Link
-              className={memberCta ? styles.cta : `${styles.cta} shadow-md shadow-yellow-500/20`}
-              data-member-cta={memberCta ? '' : undefined}
+              className={`${styles.cta} shadow-md shadow-yellow-500/20`}
               href={cta.href}
               aria-current={currentPage(pathname, cta.href)}
             >

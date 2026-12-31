@@ -588,3 +588,16 @@
   .programGrid { grid-template-columns: 1fr; row-gap: 1.8rem; }
   .programGrid .program { grid-column: auto; margin-top: 0; }
 }
+
+
+/* Weekly timetable has three information columns and seven day tabs. */
+.timetable { --columns: minmax(7rem, 1fr) minmax(12rem, 2fr) minmax(5rem, .7fr); }
+.dates { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.dates button { min-width: 0; min-height: 44px; }
+@media (width < 38rem) {
+  .dates { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .dates button { padding-inline: 0; font-size: 14px; }
+  .dates button span:first-child { font-size: 14px; }
+  .timetable { --columns: minmax(5rem, 1fr) minmax(0, 2fr); }
+  .sessionName { min-width: 0; overflow-wrap: anywhere; }
+}

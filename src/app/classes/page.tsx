@@ -7,15 +7,13 @@ import ClassSchedule from '@/components/classes/ClassSchedule'
 import ClassesHero from '@/components/classes/ClassesHero'
 import ClassesMotion from '@/components/classes/ClassesMotion'
 import { FirstClassGuide, GroupExperience } from '@/components/classes/ClassesEditorial'
+import { getHomeContent, getSiteContent, toFightingStyles } from '@/lib/cms'
 import styles from '@/components/classes/Classes.module.css'
 
 export const metadata = marketingMetadata('/classes')
 
-export default async function ClassesPage({ searchParams }: {
-  searchParams: Promise<{ loggedIn?: string | string[] }>
-}) {
-  const { loggedIn } = await searchParams
-  const keepLoginFlag = (Array.isArray(loggedIn) ? loggedIn[0] : loggedIn) === 'true'
+export default async function ClassesPage() {
+  const [{ programs }, site] = await Promise.all([getHomeContent(), getSiteContent()])
 
   return (
     <>
@@ -24,7 +22,7 @@ export default async function ClassesPage({ searchParams }: {
       <Navbar />
       <ClassesMotion>
         <ClassesHero />
-        <ClassSchedule keepLoginFlag={keepLoginFlag} />
+        <ClassSchedule programs={programs} fightingStyles={toFightingStyles(site)} site={site} />
         <GroupExperience />
         <FirstClassGuide />
       </ClassesMotion>
