@@ -6,9 +6,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { gymPhoto, type TrainingFilm } from '@/data/gym-media'
 import { business } from '@/data/business'
-import { accountNavigation, currentPage, footerShortcuts, primaryNavigation, sections } from '@/data/navigation'
+import { currentPage, footerShortcuts, primaryNavigation, publicLinks, sections } from '@/data/navigation'
 import VisibleTrainingFilm from './VisibleTrainingFilm'
-import { useSignedIn } from './useSignedIn'
 import styles from './Footer.module.css'
 
 const revealThreshold = 0.15
@@ -24,7 +23,7 @@ export default function Footer({ film, showClosing = true, compactOnMobile = fal
   compactOnMobile?: boolean
 }) {
   const pathname = usePathname()
-  const cta = useSignedIn() ? accountNavigation.member : accountNavigation.join
+  const cta = publicLinks.contact
   const footerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {

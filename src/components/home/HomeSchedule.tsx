@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { CLASSES, TRAINERS } from '@/data/mock-data'
-import { publicBookingPath, sectionLinks } from '@/data/navigation'
+import { sectionLinks } from '@/data/navigation'
 
 const schedule = CLASSES.filter(session => session.date === CLASSES[0]?.date)
 const trainerNames = new Map(TRAINERS.map(trainer => [trainer.id, trainer.name]))
@@ -46,7 +46,7 @@ export default function HomeSchedule() {
                   </div>
                   {cls.slots > 0 ? (
                     <Link
-                      href={publicBookingPath(cls.id)}
+                      href={sectionLinks.timetable}
                       className="w-full md:w-auto text-center px-6 py-3 md:py-3 border border-white/20 text-white rounded text-xs font-bold tracking-widest uppercase hover:bg-white hover:text-[#0f172a] transition-all flex items-center justify-center gap-2"
                       style={{ fontFamily: 'var(--font-sans)' }}
                     >

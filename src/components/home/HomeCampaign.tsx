@@ -2,8 +2,6 @@
 
 import { useRef } from 'react'
 import Link from 'next/link'
-import { accountNavigation } from '@/data/navigation'
-import { useSignedIn } from '@/components/shared/useSignedIn'
 import { campaignPortrait, useCampaignMotion } from './useCampaignMotion'
 import styles from './HomeCampaign.module.css'
 
@@ -27,8 +25,6 @@ function CampaignWords() {
 export default function HomeCampaign() {
   const section = useRef<HTMLElement>(null)
   useCampaignMotion(section)
-  const signedIn = useSignedIn()
-  const destination = signedIn ? accountNavigation.member : accountNavigation.join
 
   return (
     <section ref={section} data-nav-theme="dark" data-hide-mobile-utilities aria-labelledby="home-campaign" className={styles.section}>
@@ -73,8 +69,8 @@ export default function HomeCampaign() {
             <span>Strength</span>
             <span>Release</span>
           </div>
-          <Link href={destination.href} className={styles.membership}>
-            {signedIn ? destination.name : 'Become a Member'}
+          <Link href="/contact" className={styles.membership}>
+            Contact the Gym
           </Link>
         </div>
       </div>

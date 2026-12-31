@@ -40,8 +40,8 @@ export function FirstClassGuide() {
               <p>Group classes are listed under the Pro and Elite plans. See the <Link href={sectionLinks.memberships}>membership options</Link> for details.</p>
             </details>
             <details>
-              <summary>Where do I book?</summary>
-              <p>Use the Book link next to a session in the <Link href={`#${sections.timetable}`}>timetable</Link> to open its booking page. The timetable shows sample sessions.</p>
+              <summary>Where can I see the schedule?</summary>
+              <p>Use the filters in the <Link href={`#${sections.timetable}`}>timetable</Link> to explore the training schedule.</p>
             </details>
           </div>
         </div>
