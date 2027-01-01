@@ -8,6 +8,8 @@ import { sections } from '@/data/navigation'
 import type { CoachCard } from './home-content'
 import { mobileHomeQuery, useMobileHomeLayout } from './useMobileHomeLayout'
 import styles from './HomeTrainers.module.css'
+import { coachRowSize } from '@/components/shared/coach-layout'
+import type { CSSProperties } from 'react'
 
 const desktopPortraitWidth = '(100vw - 4rem - 2 * clamp(1rem, 2.25vw, 2rem))'
 const compactPortrait = 'min(14rem, calc((100vw - 2 * clamp(1.25rem, 5vw, 2rem) - .75rem) / 2))'
@@ -76,17 +78,17 @@ export default function HomeTrainers({ coaches }: { coaches: readonly CoachCard[
 
         <ul className={styles.portraits} role="list" aria-label="Coaching specialties" tabIndex={mobile ? 0 : undefined}>
           {coaches.map((coach, index) => (
-            <li key={coach.title}>
+            <li key={`${coach.title}-${index}`} style={{ '--desktop-row': coachRowSize(index, coaches.length, 4), '--tablet-row': coachRowSize(index, coaches.length, 3) } as CSSProperties}>
               <figure className={styles.portrait}>
                 <div className={styles.frame}>
-                  <Image
+                  {coach.image ? <Image
                     src={coach.image}
                     alt={coach.alt}
                     fill
                     sizes={index === 0 ? leadPortraitSizes : portraitSizes}
                     className={styles.photo}
-                    style={{ objectPosition: coach.position }}
-                  />
+                    style={{ objectPosition: 'center' }}
+                  /> : <span className={styles.placeholder}>Portrait pending</span>}
                 </div>
                 <figcaption>{coach.title}</figcaption>
               </figure>

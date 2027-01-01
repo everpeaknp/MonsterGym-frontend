@@ -6,6 +6,8 @@ import AboutHero from './AboutHero'
 import AboutMotion from './AboutMotion'
 import styles from './About.module.css'
 import type { CoachCard } from '@/components/home/home-content'
+import { coachRowSize } from '@/components/shared/coach-layout'
+import type { CSSProperties } from 'react'
 
 function EditorialPhoto({ src, alt, sizes, className, position, parallax }: {
   src: string
@@ -31,7 +33,7 @@ export default function AboutSections({ coaches }: { coaches: readonly CoachCard
     role: coach.role || 'Monster Gym Team',
     bio: coach.description || coach.alt,
     image: coach.image || null,
-    position: coach.position,
+    position: 'center',
   }))
   return (
     <AboutMotion>
@@ -47,8 +49,8 @@ export default function AboutSections({ coaches }: { coaches: readonly CoachCard
             <p className={styles.copy}>Sample profiles for the Monster Gym leadership team.</p>
           </header>
           <ul className={styles.teamProfiles} role="list" data-about-spread>
-            {profiles.map(profile => (
-              <li key={profile.id} className={styles.teamProfile}>
+            {profiles.map((profile, index) => (
+              <li key={`${profile.id}-${index}`} className={styles.teamProfile} style={{ '--desktop-row': coachRowSize(index, profiles.length, 4), '--tablet-row': coachRowSize(index, profiles.length, 3) } as CSSProperties}>
                 <div className={`${styles.photo} ${styles.teamPhoto}`} data-about-reveal>
                   {profile.image ? (
                     <Image
@@ -56,7 +58,7 @@ export default function AboutSections({ coaches }: { coaches: readonly CoachCard
                       alt=""
                       fill
                       sizes="(width < 40rem) min(90vw, 480px), (width < 98rem) 29vw, 445px"
-                      style={{ objectPosition: profile.position }}
+                      style={{ objectPosition: 'center' }}
                     />
                   ) : (
                     <div className={styles.teamPlaceholder}>

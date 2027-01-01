@@ -404,3 +404,9 @@
 
   .teamPhoto { aspect-ratio: 5 / 4; }
 }
+
+.teamProfiles { display: flex; flex-wrap: wrap; justify-content: center; }
+.teamProfile { flex: 0 0 calc((100% - (var(--desktop-row) - 1) * clamp(1rem, 2.2vw, 2rem)) / var(--desktop-row)); margin-block-start: 0; }
+.teamProfile:nth-child(3n+2) { margin-block-start: 0; }
+@media (40rem <= width < 64rem) { .teamProfile { flex-basis: calc((100% - (var(--tablet-row) - 1) * clamp(1rem, 2.2vw, 2rem)) / var(--tablet-row)); } }
+@media (width < 40rem) { .teamProfile { flex-basis: 100%; } }

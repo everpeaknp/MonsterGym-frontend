@@ -99,14 +99,14 @@ function toSlide(slide: ApiSlide): HomeSlide {
     media: {
       desktop: toFilm(slide.desktop),
       mobile: slide.mobile ? toFilm(slide.mobile) : undefined,
-      position: slide.position,
-      mobilePosition: slide.mobile_position || undefined,
+      position: 'center',
+      mobilePosition: 'center',
     },
     eyebrow: slide.eyebrow,
     headline: slide.headline,
     sub: slide.subheadline,
-    cta: slide.cta_label,
-    href: slide.cta_href,
+    cta: slide.cta_label ? 'Contact gym' : undefined,
+    href: slide.cta_label ? '/contact' : undefined,
   }
 }
 
@@ -115,9 +115,9 @@ function toProgram(program: ApiProgram): TrainingProgram {
     id: program.slug,
     category: program.category,
     title: program.title,
-    summary: program.summary,
+    summary: program.summary || program.description,
     description: program.description,
-    photo: { ...program.photo, src: mediaUrl(program.photo.src) },
+    photo: { ...program.photo, src: mediaUrl(program.photo.src), position: 'center' },
     film: program.film ? toFilm(program.film) : undefined,
     timetableCategory: program.timetable_category || undefined,
   }
@@ -130,7 +130,7 @@ function toCoach(coach: ApiCoach): CoachCard {
     description: coach.description,
     image: mediaUrl(coach.image),
     alt: coach.alt,
-    position: coach.position,
+    position: 'center',
   }
 }
 
@@ -164,7 +164,7 @@ export async function getHomeContent(): Promise<HomeCmsContent> {
     const programs = data.programs
       .map(toProgram)
       .filter(program => program.photo.src !== '')
-    const coaches = data.coaches.map(toCoach).filter(coach => coach.image !== '')
+    const coaches = data.coaches.map(toCoach)
     const plans = data.membership_plans.map(toPlan)
 
     return {

@@ -63,7 +63,7 @@ export default function HomePrograms({ programs }: { programs: readonly Training
             >
               <Image src={item.photo.src} alt={item.photo.alt} fill
                 sizes="(width < 64rem) calc(100vw - 2 * clamp(1.25rem, 5vw, 2rem)), (max-width: 1464px) calc(25vw - 28px), 338px"
-                style={{ objectPosition: item.photo.position }}
+                style={{ objectPosition: 'center' }}
                 className="object-cover brightness-75 md:grayscale md:brightness-50 group-hover:grayscale-0 group-hover:brightness-90 motion-safe:group-hover:scale-110 motion-safe:transition-[transform,filter] duration-1000" />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90 transition-opacity duration-500" />
               <div className={`${styles.caption} absolute inset-0 p-8 flex flex-col justify-end`}>
