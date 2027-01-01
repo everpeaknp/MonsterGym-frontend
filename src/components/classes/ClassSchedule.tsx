@@ -21,7 +21,12 @@ export default function ClassSchedule({ programs, fightingStyles, site }: {
 }) {
   const [day, setDay] = useState(days[new Date().getDay()])
   const [category, setCategory] = useState('All')
-  const categories = ['All', 'Strength', 'Cardio', 'Flexibility', 'Combat']
+  const categories = ['All', ...new Set([
+    ...site.timetable_categories,
+    ...programs.map(program => program.category),
+    ...fightingStyles.map(program => program.timetableCategory || program.category),
+    ...site.timetable.map(session => session.category),
+  ].filter(Boolean))]
   const sessions = site.timetable.filter(session => session.day === day && (category === 'All' || session.category === category))
 
   return <>
