@@ -1,6 +1,6 @@
 'use client'
 
-import { type CSSProperties, useEffect, useRef } from 'react'
+import { type CSSProperties, useEffect, useMemo, useRef } from 'react'
 import type { HomeSlideMedia } from './home-content'
 import { prepareTrainingPoster, useResponsiveVideo } from '@/components/shared/responsive-video'
 
@@ -9,7 +9,7 @@ import styles from './HomeHero.module.css'
 const mobileFraming = '(width < 64rem) and (max-aspect-ratio: 4/5)'
 
 export function prepareHeroPoster(media: HomeSlideMedia) {
-  return prepareTrainingPoster(media, mobileFraming)
+  return prepareTrainingPoster({ ...media, mobile: media.desktop }, mobileFraming)
 }
 
 export default function HomeHeroMedia({ media, initial, playing }: {
@@ -19,7 +19,8 @@ export default function HomeHeroMedia({ media, initial, playing }: {
 }) {
   const image = useRef<HTMLImageElement>(null)
   const video = useRef<HTMLVideoElement>(null)
-  useResponsiveVideo(image, video, media, mobileFraming, playing)
+  const unifiedMedia = useMemo(() => ({ ...media, mobile: media.desktop }), [media])
+  useResponsiveVideo(image, video, unifiedMedia, mobileFraming, playing)
 
   useEffect(() => {
     const element = video.current
@@ -54,12 +55,12 @@ export default function HomeHeroMedia({ media, initial, playing }: {
     }
   }, [])
 
-  const crop = { '--hero-position': media.position, '--hero-phone-position': media.mobilePosition } as CSSProperties
+  const crop = { '--hero-position': 'center', '--hero-phone-position': 'center' } as CSSProperties
 
   return (
     <>
       <picture>
-        {media.mobile && <source media={mobileFraming} srcSet={media.mobile.poster} />}
+        {media.desktop.poster && <source media={mobileFraming} srcSet={media.desktop.poster} />}
         <img
           ref={image}
           data-home-hero-poster={initial || undefined}

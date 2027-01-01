@@ -99,14 +99,14 @@ function toSlide(slide: ApiSlide): HomeSlide {
     media: {
       desktop: toFilm(slide.desktop),
       mobile: slide.mobile ? toFilm(slide.mobile) : undefined,
-      position: slide.position,
-      mobilePosition: slide.mobile_position || undefined,
+      position: 'center',
+      mobilePosition: 'center',
     },
     eyebrow: slide.eyebrow,
     headline: slide.headline,
     sub: slide.subheadline,
-    cta: slide.cta_label,
-    href: slide.cta_href,
+    cta: slide.cta_label ? 'Contact gym' : undefined,
+    href: slide.cta_label ? '/contact' : undefined,
   }
 }
 
@@ -115,11 +115,11 @@ function toProgram(program: ApiProgram): TrainingProgram {
     id: program.slug,
     category: program.category,
     title: program.title,
-    summary: program.summary,
+    summary: program.summary || program.description,
     description: program.description,
-    photo: { ...program.photo, src: mediaUrl(program.photo.src) },
+    photo: { ...program.photo, src: mediaUrl(program.photo.src), position: 'center' },
     film: program.film ? toFilm(program.film) : undefined,
-    timetableCategory: program.timetable_category || undefined,
+    timetableCategory: program.timetable_category || program.category || undefined,
   }
 }
 
@@ -130,7 +130,7 @@ function toCoach(coach: ApiCoach): CoachCard {
     description: coach.description,
     image: mediaUrl(coach.image),
     alt: coach.alt,
-    position: coach.position,
+    position: 'center',
   }
 }
 
@@ -164,7 +164,7 @@ export async function getHomeContent(): Promise<HomeCmsContent> {
     const programs = data.programs
       .map(toProgram)
       .filter(program => program.photo.src !== '')
-    const coaches = data.coaches.map(toCoach).filter(coach => coach.image !== '')
+    const coaches = data.coaches.map(toCoach)
     const plans = data.membership_plans.map(toPlan)
 
     return {
@@ -187,6 +187,7 @@ export type SiteCmsContent = {
   phones: { label: string; number: string }[]
   fighting_styles: ApiProgram[]
   timetable: { id: number; day: string; start_time: string; duration_minutes: number; workout: string; instructor: string; category: string; intensity: string }[]
+  timetable_categories: string[]
   gallery: { id: number; category: string; alt: string; image: string; video: string }[]
   gallery_categories: string[]
 }
@@ -198,6 +199,7 @@ const siteFallback: SiteCmsContent = {
   phones: [{ label: 'Phone', number: '+977 976-5652923' }],
   fighting_styles: [],
   timetable: [],
+  timetable_categories: ['Strength', 'Cardio', 'Flexibility', 'Combat'],
   gallery: [],
   gallery_categories: ['Arena', 'Community', 'Training', 'Lifestyle'],
 }
@@ -214,6 +216,7 @@ export async function getSiteContent(): Promise<SiteCmsContent> {
       phones: data.phones.length ? data.phones : siteFallback.phones,
       fighting_styles: data.fighting_styles ?? [],
       timetable: data.timetable ?? [],
+      timetable_categories: data.timetable_categories ?? siteFallback.timetable_categories,
       gallery: (data.gallery ?? []).map(item => ({ ...item, image: item.image.startsWith('/images/') ? item.image : mediaUrl(item.image), video: mediaUrl(item.video) })),
       gallery_categories: data.gallery_categories ?? siteFallback.gallery_categories,
     }

@@ -156,14 +156,14 @@ export default function HomeHero({ slides }: { slides: HomeSlide[] }) {
             <h2 className={styles.title}>{slide.headline}</h2>
             <p className={styles.description}>{slide.sub}</p>
 
-            <div className="flex flex-col sm:flex-row items-start gap-6 pointer-events-auto w-full max-w-[280px] sm:max-w-none">
+            {slide.cta && <div className="flex flex-col sm:flex-row items-start gap-6 pointer-events-auto w-full max-w-[280px] sm:max-w-none">
               <Link
                 href="/contact"
                 className="w-full sm:w-[280px] py-4 sm:py-5 flex items-center justify-center gap-4 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-[#0f172a] bg-white transition-colors duration-300 hover:bg-[#93c5fd]"
               >
-                Contact the Gym <span className="text-xl leading-none">→</span>
+                Contact gym <span className="text-xl leading-none">→</span>
               </Link>
-            </div>
+            </div>}
           </div>
         ))}
       </div>
